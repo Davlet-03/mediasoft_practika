@@ -40,3 +40,26 @@ func TestEmptyLinkedList(t *testing.T) {
 		t.Fatalf("Values() = %v; want empty slice", got)
 	}
 }
+
+func TestLinkedListLenAndIsEmpty(t *testing.T) {
+	var list LinkedList[int]
+
+	if list.Len() != 0 {
+		t.Fatalf("Len() = %d; want 0", list.Len())
+	}
+
+	if !list.IsEmpty() {
+		t.Fatal("new list should be empty")
+	}
+
+	list.Append(10)
+	list.Append(20)
+
+	if list.Len() != 2 {
+		t.Fatalf("Len() = %d; want 2", list.Len())
+	}
+
+	if list.IsEmpty() {
+		t.Fatal("list should not be empty")
+	}
+}

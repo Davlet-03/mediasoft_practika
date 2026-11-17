@@ -32,3 +32,30 @@ func TestEmptyQueue(t *testing.T) {
 		t.Fatal("Dequeue on empty queue should return false")
 	}
 }
+
+func TestQueueLenAndIsEmpty(t *testing.T) {
+	var q Queue[int]
+
+	if q.Len() != 0 || !q.IsEmpty() {
+		t.Fatal("new queue should be empty with length 0")
+	}
+
+	q.Enqueue(10)
+	q.Enqueue(20)
+
+	if q.Len() != 2 {
+		t.Fatalf("Len() = %d; want 2", q.Len())
+	}
+
+	q.Dequeue()
+
+	if q.Len() != 1 {
+		t.Fatalf("Len() = %d; want 1", q.Len())
+	}
+
+	q.Dequeue()
+
+	if q.Len() != 0 || !q.IsEmpty() {
+		t.Fatal("queue should be empty after removing all elements")
+	}
+}
